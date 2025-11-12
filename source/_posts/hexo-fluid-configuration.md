@@ -1246,9 +1246,21 @@ git push -u origin main
 git branch -d origin-merge
 ```
 
-## 7. 添加 GitHub Pages 自动部署
+## 7. 本地调试
 
-GitHub 仓库创建的规范应该按照 GitHub Pages 的要求创建，然后在仓库下创建 `.github/workflows/deploy.yml`，参考内容如下：
+```shell
+# 建议每次都先清理再构建页面，构建后页面会生成到 public 下
+# hexo generate 简写 hexo g
+hexo clean && hexo generate
+# 启动服务，简写 hexo s
+hexo server
+```
+
+默认监听的端口是 4000，可以访问页面查看。
+
+## 8. 添加 GitHub Pages 自动部署
+
+本地查看没有问题可以选择使用 GitHub Pages 部署页面，GitHub 仓库创建的规范应该按照 GitHub Pages 的要求创建，然后在仓库下创建 `.github/workflows/deploy.yml` 参考内容如下：
 
 ```yaml
 name: Deploy Hexo to GitHub Pages
